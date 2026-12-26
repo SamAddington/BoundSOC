@@ -1,0 +1,42 @@
+{
+  "full": {
+    "automatic": ["D1", "D5", "D6"],
+    "initial_routes": {
+      "D1":"automatic", "D2":"review", "D3":"review", "D4":"blocked",
+      "D5":"automatic", "D6":"automatic", "D7":"review", "D8":"blocked"
+    },
+    "initial_D3_failures": ["PolicyCompliant"],
+    "review_routes": {"D2":"reviewed", "D3":"reviewed"},
+    "authorized": {"D1":"09:10", "D2":"09:12", "D3":"09:14", "D5":"09:10", "D6":"09:10"},
+    "pending": {"D7":90},
+    "states": {
+      "D1":"verified", "D2":"unverified", "D3":"unverified", "D4":"blocked",
+      "D5":"partial", "D6":"verified", "D7":"pending", "D8":"blocked"
+    },
+    "D5_revocation_gap": 1,
+    "D6_gap": 2,
+    "exposure_minutes": 5,
+    "deadline_met": true,
+    "late_minutes": 0
+  },
+  "constrained": {
+    "automatic": ["D1", "D5"],
+    "initial_routes": {
+      "D1":"automatic", "D2":"review", "D3":"review", "D4":"blocked",
+      "D5":"automatic", "D6":"manual", "D7":"review", "D8":"blocked"
+    },
+    "initial_D3_failures": ["EvidenceBound", "PolicyCompliant"],
+    "review_routes": {"D2":"manual"},
+    "authorized": {"D1":"09:10", "D2":"10:30", "D5":"09:10", "D6":"09:10"},
+    "pending": {"D3":90, "D7":90},
+    "states": {
+      "D1":"verified", "D2":"unverified", "D3":"pending", "D4":"blocked",
+      "D5":"partial", "D6":"verified", "D7":"pending", "D8":"blocked"
+    },
+    "D5_revocation_gap": 1,
+    "D6_gap": 85,
+    "exposure_minutes": 88,
+    "deadline_met": false,
+    "late_minutes": 58
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "full": {
+    "figure": 2,
+    "join": "automated correlation",
+    "removed": [],
+    "reviews": [
+      {"time":"09:12", "reviewer":"owner", "proposal":"PR2", "submitted":"09:10", "operation":"block_address", "evidence":["E1"], "target":"URL9", "policy":"P3", "address_rechecked":true},
+      {"time":"09:14", "reviewer":"supervisor", "proposal":"PR3", "submitted":"09:10", "operation":"disable_account", "evidence":["E3","E4"], "target":"U7", "policy":"P3"}
+    ],
+    "rule_recheck": {"time":"09:12", "actor":"mail_adapter", "policy":"P3", "target":"U7/R7", "destination":"outside.invalid", "config_preserved":true},
+    "records": [
+      {"time":"09:10", "observed_at":"09:10", "source":"ticket_history", "decision":"D1", "target":"C17", "effect":"ticket_opened"},
+      {"time":"09:11", "observed_at":"09:11", "source":"identity_history", "decision":"D5", "target":"U7", "effect":"sessions_revoked"},
+      {"time":"09:12", "observed_at":"09:12", "source":"mail_history", "decision":"D6", "target":"U7/R7", "effect":"rule_removed"}
+    ]
+  },
+  "constrained": {
+    "figure": 3,
+    "join": "basic lookup by user and time",
+    "removed": ["proxy_sensor","gateway_adapter","mail_adapter","endpoint_adapter","firewall_adapter","supervisor","owner"],
+    "reviews": [
+      {"time":"10:30", "reviewer":"owner", "proposal":"PR2", "submitted":"09:10", "operation":"block_address", "evidence":["E1"], "target":"URL9", "policy":"P3", "address_rechecked":true}
+    ],
+    "rule_recheck": {"time":"10:35", "actor":"duty_analyst", "policy":"P3", "target":"U7/R7", "destination":"outside.invalid", "config_preserved":true},
+    "records": [
+      {"time":"09:10", "observed_at":"09:10", "source":"ticket_history", "decision":"D1", "target":"C17", "effect":"ticket_opened"},
+      {"time":"09:11", "observed_at":"09:11", "source":"identity_history", "decision":"D5", "target":"U7", "effect":"sessions_revoked"},
+      {"time":"10:35", "observed_at":"10:35", "source":"mail_history", "decision":"D6", "target":"U7/R7", "effect":"rule_removed"}
+    ]
+  }
+}

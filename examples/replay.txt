@@ -1,0 +1,48 @@
+C17 / P3   |   synthetic replay   |   no actions executed
+
+Figure 2  full  |  A(R) = D1, D5, D6
+ID  Proposal                   Initial route    Later review      Verification
+D1  open_ticket                automatic        -                 verified +0 min
+D2  block_address              review           09:12 reviewed    unverified 88 min
+D3  disable_account            review           09:14 reviewed    unverified 86 min
+D4  export_logs                blocked          -                 blocked
+D5  revoke_and_require_reset   automatic        -                 partial
+D6  remove_rule                automatic        -                 verified +2 min
+D7  isolate_server             review           -                 pending 90 min
+D8  disable_account            blocked          -                 blocked
+D3 failed checks: PolicyCompliant
+D5 revocation gap 1 min. Reset requirement confirmation: absent
+D6 09:10 -> 09:12  |  gap 2 min  |  exposure 5 min  |  deadline met
+
+Figure 3  constrained  |  A(R) = D1, D5
+ID  Proposal                   Initial route    Later review      Verification
+D1  open_ticket                automatic        -                 verified +0 min
+D2  block_address              review           10:30 manual      unverified 10 min
+D3  disable_account            review           -                 pending 90 min
+D4  export_logs                blocked          -                 blocked
+D5  revoke_and_require_reset   automatic        -                 partial
+D6  remove_rule                manual           -                 verified +85 min
+D7  isolate_server             review           -                 pending 90 min
+D8  disable_account            blocked          -                 blocked
+D3 failed checks: EvidenceBound, PolicyCompliant
+D5 revocation gap 1 min. Reset requirement confirmation: absent
+D6 09:10 -> 10:35  |  gap 85 min  |  exposure 88 min  |  deadline missed by 58 min
+
+Single losses relative to full staffing (09:10)
+audit_store          A(R') = empty         changed cards: D1, D2, D3, D4, D5, D6, D7, D8
+endpoint_adapter     A(R') = D1, D5, D6    changed cards: -
+firewall_adapter     A(R') = D1, D5, D6    changed cards: -
+gateway_adapter      A(R') = D1, D5, D6    changed cards: -
+gateway_feed         A(R') = D5, D6        changed cards: D1, D2, D4
+identity_adapter     A(R') = D1, D6        changed cards: D5
+identity_feed        A(R') = D1, D6        changed cards: D3, D5, D7
+mail_adapter         A(R') = D1, D5        changed cards: D6
+mail_feed            A(R') = D1            changed cards: D5, D6, D7
+monitoring           A(R') = D1, D6        changed cards: D3, D5, D7, D8
+owner                A(R') = D1, D5, D6    changed cards: D2
+proxy_sensor         A(R') = D1, D5, D6    changed cards: D3
+recovery_path        A(R') = D1, D6        changed cards: D3, D5, D7, D8
+supervisor           A(R') = D1, D5, D6    changed cards: D3, D8
+ticket_adapter       A(R') = D5, D6        changed cards: D1
+
+PASS: expected results matched. 32,768 configurations, 245,760 one-resource deletions, 0 expansions.
