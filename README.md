@@ -4,16 +4,23 @@
 
 This is an offline companion to *The Hard Problem of Bounded Autonomy in Resource-Constrained SOCs: Evidence-Bound Authorization for AI-Assisted Cyber Defense* by Samuel Addington and Yoohwan Kim. It replays **synthetic case C17 under policy P3**. All times are scripted. No accounts, services, or network connections are used.
 
-## Run the example
+## Reproduce the article
+
+The article cites commit [179c0638](https://github.com/SamAddington/BoundSOC/commit/179c0638df0514ab88852e9412f312bc7fd95f07) for the replay and its 38 tests. This version adds the same [counting script](count_removals.py) supplied with the manuscript and a [record of the results](SUPPLEMENT.md). The replay code, inputs, expected outcomes and tests are unchanged.
 
 From the directory containing this README, use Python 3.10 or newer. Everything runs with the standard library. On Windows, substitute `py -3` for `python3`.
 
 ```sh
 python3 -m boundsoc --verify
-python3 -m unittest discover -v
+python3 -m unittest discover
+python3 count_removals.py
 ```
 
-The first command prints both timelines, compares the results with the [expected values](data/expected.json), and checks every one-resource deletion. A discrepancy produces a nonzero exit status. The second runs the test suite, including negative controls. See the [sample terminal output](examples/replay.txt).
+1. `--verify` replays both scenarios, compares them with the [expected values](data/expected.json) and tests the resource-loss rule. Compare the [sample output](examples/replay.txt).
+2. `unittest discover` runs all 38 tests, including negative controls.
+3. `count_removals.py` recomputes the detailed counts for Equation (3). It exits with an error if any result differs from the manuscript.
+
+All three commands run offline. If you checked out the original commit, copy the counting script into the directory containing this README for step 3.
 
 For a quick replay or a detailed JSON report, run
 
@@ -70,7 +77,16 @@ Freeze the proposals, P3, incident facts, action history, pending changes and 09
 | H · Human review | Address owner, identity supervisor |
 | G · Governance and safety | Audit store, recovery path, monitoring |
 
-The [verifier](boundsoc/losses.py) evaluates all 2^15 = **32,768** configurations and **245,760** single-resource deletions. Checking each adjacent pair covers larger losses by transitivity for this finite model. A negative-control test deliberately creates an unsafe expansion and checks that the verifier rejects it. These counts describe combinations of the same eight requests, not independent incidents or evidence of field effectiveness.
+The [verifier](boundsoc/losses.py) evaluates all 2¹⁵ = **32,768** configurations and **245,760** single-resource removals. The [counting script](count_removals.py) classifies each removal by its effect on the set of actions eligible for automation.
+
+| Effect on automatic eligibility | Removals |
+|---|---:|
+| Narrowed, with at least one action lost and none gained | 26,048 |
+| Unchanged, with the same actions eligible | 219,712 |
+| Expanded, with at least one newly eligible action | 0 |
+| **Total** | **245,760** |
+
+Checking adjacent pairs covers larger losses by transitivity within this fixed model. A negative control deliberately enables a new action and checks that the verifier rejects it. All comparisons use one synthetic case. They cannot establish an operational failure rate.
 
 The default replay also isolates each loss from full staffing. Two examples reproduce the procurement exercise on page 8.
 
@@ -85,7 +101,7 @@ The tests also cover approver loss, audit failure and loss of recovery from Tabl
 
 Exposure runs from rule creation to removal. Both scenarios assume immediate confirmation. The removal deadline is 30 minutes after **creation**, so 10:35 is 58 minutes late. To see why the two clocks differ, change only `observed_at` on the full team's D6 record in a working copy of [scenarios.json](data/scenarios.json) to `09:45`. Run `python3 -m boundsoc`. The gap becomes 35 minutes, exposure remains 5 minutes and the removal deadline is still met. Restore the original value before running `--verify`.
 
-The cutoff is 10:40. Pending reviews are timed from submission. Authorized work without a matching receipt is timed from authorization and has no completed gap. D5 has a revocation receipt, but the article does not specify a separate receipt for the reset requirement. It therefore shows **partial**. D2 and approved D3 have no independent service receipts in this example. Their approvals cannot count as verified effects. Unexpected records appear in `unmatched_records`.
+The cutoff is 10:40. Pending reviews are timed from submission. Authorized work without a matching receipt is timed from authorization and has no completed gap. P3 requires a password reset for U7. Only session revocation is confirmed for D5, so its status is **partial**. D2 and approved D3 have no independent service receipts in this example. Their approvals cannot count as verified effects. Unexpected records appear in `unmatched_records`.
 
 ## Inputs and assumptions
 
@@ -99,4 +115,4 @@ The cutoff is 10:40. Pending reviews are timed from submission. Authorized work 
 
 BoundSOC simulates policy decisions. It does not run an LLM, execute response actions, sign approvals, persist an audit log, coordinate concurrent workers or implement recovery. The simulated grants are booleans. The resource test establishes a property of this fixture only. It cannot estimate response performance, cost savings or security effectiveness.
 
-The article discusses [Agent-Lock](https://github.com/SamAddington/Agent_Lock_Dashboard) and [CACP](https://github.com/SamAddington/CACP) as prior work. This example runs independently. OpenAI Codex assisted in preparing the synthetic example, tests and documentation.
+The article discusses [Agent-Lock](https://github.com/SamAddington/Agent_Lock_Dashboard) and [CACP](https://github.com/SamAddington/CACP) as prior work. This example runs independently. OpenAI Codex assisted in preparing the synthetic example, tests, counting script and documentation.
